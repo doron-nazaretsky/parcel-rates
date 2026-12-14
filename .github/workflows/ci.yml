@@ -5,13 +5,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Before the checkout
-        run: ls
       - uses: actions/checkout@v7
-      - name: After the checkout
-        run: ls
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check .
       - run: pytest
+      - run: echo "every step so far succeeded"
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag parcel-rates .
