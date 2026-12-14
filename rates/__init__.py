@@ -2,8 +2,12 @@
 
 BASE = {"north": 12, "south": 15}
 PER_KG = 2
+HEAVY = 20
 
 
 def price(kg: float, zone: str) -> float:
-    """The price in euros: the zone's base price, and two euros for every kilo."""
-    return BASE[zone] + PER_KG * kg
+    """The price in euros: the base price, two euros a kilo, and ten for a heavy parcel."""
+    total = BASE[zone] + PER_KG * kg
+    if kg < HEAVY:
+        total += 10
+    return total
