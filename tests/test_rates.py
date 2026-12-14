@@ -7,3 +7,7 @@ def test_a_parcel_to_the_north():
 
 def test_a_parcel_to_the_south():
     assert price(3, "south") == 21
+
+
+def test_a_heavy_parcel():
+    assert price(20, "north") == 62
