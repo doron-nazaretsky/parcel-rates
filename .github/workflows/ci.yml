@@ -1,10 +1,15 @@
 name: ci
-on: push
+on:
+  pull_request:
+  push:
+    branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+      - name: What this run is for
+        run: echo "$GITHUB_EVENT_NAME $GITHUB_REF $GITHUB_SHA"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
@@ -12,7 +17,6 @@ jobs:
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: ruff check .
       - run: pytest
-      - run: echo "every step so far succeeded"
 
   image:
     needs: test
