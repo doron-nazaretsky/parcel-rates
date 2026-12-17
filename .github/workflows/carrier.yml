@@ -1,0 +1,12 @@
+name: carrier
+on: pull_request
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is there a key for the carrier
+        env:
+          KEY: ${{ secrets.CARRIER_KEY }}
+        run: |
+          echo "the key has ${#KEY} characters"
+          test -n "$KEY"
